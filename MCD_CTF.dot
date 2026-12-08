@@ -4,7 +4,7 @@ graph MCD {
   node [fontname="Helvetica", fontsize=12];
   edge [fontname="Helvetica", fontsize=10, color="#555555"];
 
-  /* ---------- ENTITIES ---------- */
+
 
   PARTICIPANT [shape=plaintext label=<
     <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#2c3e50">
@@ -96,7 +96,7 @@ graph MCD {
     <TR><TD ALIGN="LEFT">resultat</TD></TR>
     </TABLE>>];
 
-  /* ---------- ASSOCIATIONS ---------- */
+
   node [shape=ellipse, style=filled, fillcolor="#eaf2ff", fontsize=11, color="#2c3e50"];
 
   SPEC1 [label="T,X", shape=circle, width=0.45, height=0.45, fixedsize=true, fillcolor="#f2f2f2", fontsize=10];
@@ -114,7 +114,7 @@ graph MCD {
   FAIT [label="FAIT"];
   CONCERNE_SOUM [label="PORTE_SUR"];
 
-  /* ---------- EDGES WITH CARDINALITIES ---------- */
+
   edge [arrowhead=none];
 
   PARTICIPANT -- SPEC1;
@@ -160,7 +160,7 @@ graph MCD {
   EPREUVE -- CONCERNE_SOUM [taillabel="0,n", labeldistance=2.2];
   CONCERNE_SOUM -- SOUMISSION [taillabel="1,1", labeldistance=2.2];
 
-  /* ---------- LAYOUT HINTS ---------- */
+
   { rank=same; JOUEUR; ORGANISATEUR; }
   { rank=same; EQUIPE; EVENEMENT; }
   { rank=same; INSCRIPTION; }
