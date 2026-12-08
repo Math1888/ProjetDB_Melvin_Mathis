@@ -2,8 +2,7 @@ XTI107 – Bases de données 1 : Concepts de base
 Projet – Partie 1 : Modèle Conceptuel de Données (MCD)
 
 Groupe : Melvin Davitian, Mathis Fortin Correia
-Sujet choisi : Sujet n°1 – Plateforme de CTF (Capture The Flag)
-Enseignante : Lena Trebaul
+Sujet choisi : Sujet n°1 : Plateforme de CTF (Capture The Flag)
 
 1. Choix du sujet
 
