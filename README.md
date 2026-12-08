@@ -17,7 +17,7 @@ Une première version du modèle avait été construite avec Graphviz (notation 
 
 MCD de la plateforme CTF (Looping)
 
-Légende : les rectangles jaunes sont des entités — y compris INSCRIPTION, DISQUALIFICATION, SOUMISSION et DEBLOQUE, qui sont des associations réifiées en entités (voir justification 3.3) ; les ellipses cyan sont les associations porteuses de cardinalités.
+Légende : les rectangles jaunes sont des entités  y compris INSCRIPTION, DISQUALIFICATION, SOUMISSION et DEBLOQUE, qui sont des associations réifiées en entités (voir justification 3.3) ; les ellipses cyan sont les associations porteuses de cardinalités.
 
 Remarque sur la spécialisation PARTICIPANT : la contrainte « un participant est soit un joueur, soit un organisateur » est modélisée par les deux associations EST_JOUEUR et EST_ORGANISATEUR, chacune de cardinalité (0,1) côté PARTICIPANT. La version Graphviz représentait en plus explicitement cette spécialisation comme totale et exclusive (symbole CIF « T,X »), une notation que Looping n'exprime pas nativement de la même façon ; le caractère exclusif et obligatoire du rôle reste néanmoins une règle de gestion à vérifier applicativement (cf. section 4).
 
