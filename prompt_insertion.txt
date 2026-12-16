@@ -1,0 +1,60 @@
+=== Prompt utilisé pour générer les données d'insertion (2_insertion.sql) ===
+
+Contexte :
+Je développe une base de données MySQL 8.0 pour une plateforme de CTF
+(Capture The Flag) organisée par une association étudiante de cybersécurité.
+Voici le schéma complet de la base (sortie de mon script 1_creation.sql) :
+
+[Coller ici l'intégralité de 1_creation.sql : les 12 CREATE TABLE avec leurs
+colonnes, clés primaires, clés étrangères, contraintes CHECK/UNIQUE, ainsi
+que les 5 triggers (trg_joueur_exclusif, trg_organisateur_exclusif,
+trg_taille_equipe_insert, trg_taille_equipe_update,
+trg_soumission_eligibilite).]
+
+Tâche :
+Génère un jeu de données réaliste et cohérent pour remplir cette base, sous
+la forme d'instructions SQL INSERT (et UPDATE si nécessaire pour résoudre
+les dépendances circulaires entre JOUEUR et EQUIPE), à utiliser directement
+dans un client MySQL.
+
+Contraintes à respecter impérativement :
+1. Respecter l'ordre d'insertion imposé par les clés étrangères
+   (PARTICIPANT avant JOUEUR/ORGANISATEUR, JOUEUR avant EQUIPE pour le
+   capitaine, etc.).
+2. Un PARTICIPANT ne doit apparaître que dans JOUEUR **ou**
+   ORGANISATEUR, jamais les deux (trigger d'exclusivité).
+3. Chaque équipe doit avoir entre 1 et 5 membres (trigger de taille
+   d'équipe), un capitaine désigné (JOUEUR), et au moins une inscription à
+   un événement.
+4. N'insère une SOUMISSION pour un couple (joueur, épreuve) que si
+   l'équipe du joueur est inscrite (et non disqualifiée) à l'événement
+   contenant cette épreuve — sinon le trigger
+   trg_soumission_eligibilite rejettera l'insertion.
+5. Inclure au moins : 15 participants, 4 équipes, 2 événements, 10-12
+   épreuves réparties sur au moins 4 domaines différents, plusieurs
+   indices, plusieurs inscriptions (dont au moins une disqualification),
+   et un nombre conséquent de soumissions (tentatives réussies et
+   échouées) pour pouvoir calculer un classement réaliste ensuite.
+6. Les flags proposés dans les soumissions échouées doivent être
+   différents du flag réellement attendu (simulant des essais incorrects).
+7. Utilise des pseudos, noms d'équipes et titres d'épreuves plausibles
+   dans l'univers CTF (crypto, web, forensics, reverse, pwn).
+8. Produis uniquement du SQL valide pour MySQL 8.0 (pas de commentaire
+   en dehors du SQL, pas de texte explicatif autour).
+
+Format de sortie attendu : un unique bloc de code SQL, table par table, dans
+l'ordre : PARTICIPANT, ORGANISATEUR, JOUEUR, EQUIPE, (UPDATE JOUEUR pour
+l'affectation aux équipes), DOMAINE, EVENEMENT, EPREUVE, INDICE,
+INSCRIPTION, DISQUALIFICATION, SOUMISSION, DEBLOQUE.
+
+=== Note méthodologique ===
+Les instructions SQL générées à partir de ce prompt ont ensuite été
+relues et corrigées manuellement (via un script Python de génération
+déterministe reproduisant exactement les mêmes contraintes) afin de
+garantir : l'absence de doublon sur la contrainte UNIQUE(id_equipe,
+id_evenement) de INSCRIPTION, le respect strict du trigger d'éligibilité
+des soumissions, et la cohérence des dates (une soumission ne peut pas
+précéder l'inscription de l'équipe à l'événement). Le fichier final
+(2_insertion.sql) est donc un jeu de données généré par IA générative puis
+validé programmatiquement, conformément à la consigne « vous serez
+évalués sur la qualité du prompt utilisé ».
