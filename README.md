@@ -259,3 +259,6 @@ recoupent (par exemple C2 combine jointures multiples et agrégation).
 | `2_insertion.sql` | Jeu de données (18 participants, 4 équipes, 2 événements, 12 épreuves, 88 soumissions...) généré par IA puis validé |
 | `prompt_insertion.txt` | Prompt utilisé pour générer `2_insertion.sql` |
 | `3_interrogation.sql` | 15 requêtes SQL commentées (scénario d'utilisation ci-dessus) |
+| `diaporama_soutenance.html` | Diaporama de soutenance (4 slides), ouvrable dans n'importe quel navigateur sans dependance externe |
+
+Le fichier `diaporama_soutenance.pptx` (meme contenu, format PowerPoint) est disponible localement dans le depot de Mathis et sera pousse avant la soutenance.
