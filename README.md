@@ -207,3 +207,55 @@ déclaratives (clés primaires/étrangères, `NOT NULL`, `UNIQUE`, `CHECK`) ains
 que les triggers couvrant les règles de gestion non exprimables
 structurellement (exclusivité des rôles, taille d'équipe, éligibilité d'une
 soumission), conformément aux règles de gestion identifiées en section 4.
+
+---
+
+## 12. Scénario d'utilisation (Partie 2, section IV)
+
+**Rôle retenu** : le responsable technique de l'association de
+cybersécurité (un `ORGANISATEUR`) interroge la base après chaque
+événement pour en tirer un bilan et préparer le suivant.
+
+**Données extraites et justification** (requêtes correspondantes dans
+`3_interrogation.sql`) :
+
+1. **Pays et pseudos des joueurs** — pour cibler la communication
+   (fuseau horaire, langue) selon la répartition géographique (A1).
+2. **Épreuves les plus difficiles, triées par points** — pour les mettre
+   en avant dans le bilan de l'événement (A2).
+3. **Liste des équipes participantes** et **domaines couverts par
+   événement** — pour vérifier la diversité des thématiques proposées et
+   produire la liste à annoncer publiquement (A3, A4).
+4. **Rythme des inscriptions** — pour anticiper la charge serveur avant
+   un événement (A5).
+5. **Joueurs les plus performants** (nombre de flags validés) — pour
+   identifier des profils à solliciter comme mentors ou futurs
+   organisateurs (B1).
+6. **Taux de réussite par épreuve** — pour repérer les épreuves trop
+   faciles ou trop difficiles et ajuster leur barème (B2).
+7. **Taille des équipes actives** — pour vérifier qu'elles sont
+   suffisamment complètes pour concourir (B3).
+8. **Coût total des indices débloqués par équipe** — pour mesurer
+   l'impact des indices sur le score net (B4).
+9. **Charge de création de contenu par organisateur** — pour répartir le
+   travail de préparation des épreuves (B5).
+10. **Annuaire joueur/équipe**, **classement par événement** (score
+    brut), **journal des validations**, **catalogue des indices** et
+    **rapport disciplinaire des disqualifications** — pour l'accueil des
+    participants, le podium de fin d'événement, l'audit des
+    contestations, la préparation de la "boutique" d'indices du prochain
+    événement, et le rapport remis au bureau de l'association (C1-C5).
+
+Les 15 requêtes de `3_interrogation.sql` couvrent les trois catégories
+demandées : au moins 5 projections/sélections avec tri et données
+uniques (A1-A5), au moins 5 agrégations avec `GROUP BY`/`HAVING` (B1-B5),
+et au moins 5 jointures simples ou multiples (C1-C5) ; plusieurs se
+recoupent (par exemple C2 combine jointures multiples et agrégation).
+
+## 13. Fichiers ajoutés (suite)
+
+| Fichier | Description |
+|---|---|
+| `2_insertion.sql` | Jeu de données (18 participants, 4 équipes, 2 événements, 12 épreuves, 88 soumissions...) généré par IA puis validé |
+| `prompt_insertion.txt` | Prompt utilisé pour générer `2_insertion.sql` |
+| `3_interrogation.sql` | 15 requêtes SQL commentées (scénario d'utilisation ci-dessus) |
