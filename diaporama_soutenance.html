@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Diaporama de soutenance - Plateforme CTF</title>
+<style>
+  :root {
+    --bg-dark: #0d1b12;
+    --bg-dark2: #132b1d;
+    --accent: #39ff88;
+    --text-light: #ffffff;
+    --text-muted: #cfefd9;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: Calibri, Arial, sans-serif;
+    background: #000;
+    overflow: hidden;
+  }
+  .slide {
+    display: none;
+    width: 100vw; height: 100vh;
+    position: relative;
+  }
+  .slide.active { display: flex; flex-direction: column; }
+
+  /* Slide 1 - title */
+  #slide1 {
+    background: var(--bg-dark);
+    justify-content: center;
+    padding: 6vh 6vw;
+  }
+  #slide1 h1 {
+    font-family: Cambria, Georgia, serif;
+    color: var(--text-light);
+    font-size: 4.2vw;
+    margin: 0 0 1vh 0;
+  }
+  #slide1 .subtitle {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 1.6vw;
+    margin-bottom: 0.5vh;
+  }
+  #slide1 .meta {
+    color: var(--text-muted);
+    font-size: 1.2vw;
+    line-height: 1.6;
+  }
+  #slide1 .group-box {
+    margin-top: 4vh;
+    background: var(--bg-dark2);
+    border-radius: 10px;
+    padding: 1.5vh 2vw;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1.4vw;
+  }
+  #slide1 .group-box b { color: var(--accent); }
+
+  /* Content slides (2-4) */
+  .content-slide { background: #ffffff; }
+  .content-header {
+    background: var(--bg-dark);
+    color: var(--accent);
+    font-family: Cambria, Georgia, serif;
+    font-weight: bold;
+    font-size: 1.9vw;
+    padding: 1.6vh 2.2vw;
+  }
+  .content-body { flex: 1; padding: 2vh 2.2vw; overflow: hidden; }
+
+  #slide2 .content-body { display: flex; flex-direction: column; align-items: center; }
+  #slide2 img { max-width: 92%; max-height: 72vh; margin-top: 1vh; }
+  #slide2 .caption { color: #666; font-style: italic; font-size: 1vw; margin-top: 1.2vh; }
+
+  .mld-columns { display: flex; gap: 2vw; height: 100%; }
+  .mld-col { flex: 1; font-family: Consolas, monospace; font-size: 0.95vw; color: #1c3a28; }
+  .mld-col div { margin-bottom: 0.9vh; padding-left: 1.2vw; position: relative; }
+  .mld-col div:before { content: "\25AA"; position: absolute; left: 0; color: #1c3a28; }
+  .mld-footnote { text-align: center; color: #666; font-style: italic; font-size: 0.85vw; margin-top: 1.5vh; }
+
+  #slide4 .role-box {
+    background: var(--bg-dark2); color: var(--text-light);
+    border-radius: 8px; padding: 1.4vh 1.6vw; font-size: 1.05vw; margin-bottom: 1.6vh;
+  }
+  #slide4 .role-box b { color: var(--accent); }
+  table.scenario { width: 100%; border-collapse: collapse; background: #f4fbf6; }
+  table.scenario td { padding: 0.9vh 1vw; font-size: 0.95vw; vertical-align: middle; }
+  table.scenario td:first-child { font-weight: bold; color: #1c3a28; width: 42%; }
+  table.scenario td:last-child { color: #444; font-style: italic; }
+
+  .pagenum {
+    position: absolute; bottom: 1.2vh; right: 1.4vw;
+    color: #9aa7a0; font-size: 0.8vw;
+  }
+  #slide1 .pagenum { color: #7fdba4; }
+
+  .nav-hint {
+    position: fixed; bottom: 1vh; left: 1.4vw; color: #9aa7a0; font-size: 0.75vw;
+    font-family: Calibri, Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="slide active" id="slide1">
+  <h1>Plateforme CTF</h1>
+  <div class="subtitle">Projet de Bases de Donnees - Sujet n&deg;1</div>
+  <div class="meta">
+    XTI107 - Bases de donnees 1 - Concepts de base<br>
+    Enseignante : Lena Trebaul
+  </div>
+  <div class="group-box"><b>Groupe :</b> Melvin Davitian &nbsp;&bull;&nbsp; Mathis Fortin Correia</div>
+  <div class="pagenum">1</div>
+</div>
+
+<div class="slide content-slide" id="slide2">
+  <div class="content-header">Modele Conceptuel de Donnees &mdash; Partie 1</div>
+  <div class="content-body">
+    <img src="MCD_CTF_Looping.png" alt="MCD Partie 1">
+    <div class="caption">Plateforme de gestion d'evenements CTF : participants, equipes, epreuves, domaines, soumissions et indices.</div>
+  </div>
+  <div class="pagenum">2</div>
+</div>
+
+<div class="slide content-slide" id="slide3">
+  <div class="content-header">Modele Logique de Donnees &mdash; Partie 2</div>
+  <div class="content-body">
+    <div class="mld-columns">
+      <div class="mld-col">
+        <div>PARTICIPANT(#id_participant, pseudo, email, mdp_hash, date_inscription, pays)</div>
+        <div>JOUEUR(#id_participant=#, id_equipe=, date_arrivee)</div>
+        <div>ORGANISATEUR(#id_participant=#)</div>
+        <div>EQUIPE(#id_equipe, nom, id_capitaine=#)</div>
+        <div>EVENEMENT(#id_evenement, nom, description, date_debut, date_fin, id_organisateur=#)</div>
+        <div>DOMAINE(#id_domaine, nom)</div>
+      </div>
+      <div class="mld-col">
+        <div>EPREUVE(#id_epreuve, titre, enonce, difficulte, points, flag_hash, id_evenement=#, id_organisateur=#, id_domaine=#)</div>
+        <div>INDICE(#id_indice, texte, cout, id_epreuve=#)</div>
+        <div>INSCRIPTION(#id_inscription, date_inscription, id_equipe=#, id_evenement=#)</div>
+        <div>DISQUALIFICATION(#id_disqualification, date_disqualification, motif, id_inscription=#)</div>
+        <div>SOUMISSION(#id_soumission, date_heure, flag_propose, resultat, id_joueur=#, id_epreuve=#)</div>
+        <div>DEBLOQUE(#id_equipe=#, #id_indice=#, date_deblocage)</div>
+      </div>
+    </div>
+    <div class="mld-footnote"># : cle primaire &mdash; = : cle etrangere (transformation MERISE : association (0,1)/(1,1) -&gt; FK ; specialisation totale/exclusive -&gt; PK partagee)</div>
+  </div>
+  <div class="pagenum">3</div>
+</div>
+<div class="slide content-slide" id="slide4">
+  <div class="content-header">Scenario d'utilisation &mdash; Interrogation de la BD</div>
+  <div class="content-body">
+    <div class="role-box"><b>Role :</b> le responsable technique de l'association de cybersecurite (un ORGANISATEUR) interroge la base apres chaque evenement.</div>
+    <table class="scenario">
+      <tr><td>Pays / pseudos des joueurs</td><td>cibler la communication par pays et fuseau horaire</td></tr>
+      <tr><td>Epreuves les plus difficiles</td><td>les mettre en avant dans le bilan de l'evenement</td></tr>
+      <tr><td>Equipes participantes / domaines couverts</td><td>verifier la diversite des themes proposes</td></tr>
+      <tr><td>Joueurs les plus performants</td><td>identifier de futurs mentors ou organisateurs</td></tr>
+      <tr><td>Taux de reussite par epreuve</td><td>ajuster la difficulte et le bareme de points</td></tr>
+      <tr><td>Taille des equipes actives</td><td>verifier qu'elles sont pretes a concourir</td></tr>
+      <tr><td>Cout des indices debloques par equipe</td><td>mesurer l'impact sur le score net</td></tr>
+      <tr><td>Classement par evenement, journal des validations,<br>catalogue des indices, rapport disciplinaire</td><td>podium, audit des contestations, boutique d'indices,<br>rapport remis au bureau de l'association</td></tr>
+    </table>
+  </div>
+  <div class="pagenum">4</div>
+</div>
+
+<div class="nav-hint">&larr; &rarr; ou espace pour naviguer</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  function show(i) {
+    if (i < 0) i = 0;
+    if (i >= slides.length) i = slides.length - 1;
+    slides[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { show(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(current - 1); }
+  });
+  document.addEventListener('click', () => show(current + 1));
+</script>
+
+</body>
+</html>
