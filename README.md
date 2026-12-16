@@ -92,3 +92,118 @@ MCD_CTF_Looping.loo	Source Looping du MCD (modèle officiel)
 MCD_CTF_Looping.png	Export image du MCD Looping (image utilisée ci-dessus)
 MCD_CTF.dot	Source Graphviz de la première version du MCD (référence)
 MCD_CTF.svg / MCD_CTF.png / MCD_CTF.pdf	Exports de la version Graphviz
+
+---
+
+## 9. Modèle Logique de Données (MLD) — Partie 2
+
+Le MLD est obtenu en appliquant les règles de passage MCD → MLD à chaque
+association du MCD de la partie 1 :
+
+- une association portant un côté de cardinalité maximale **1** (de type
+  `(0,1)` ou `(1,1)`) est **fusionnée dans la table du côté "1"**, sous forme
+  de clé étrangère (et de ses éventuels attributs propres) ;
+- une association dont **les deux côtés** ont une cardinalité maximale **n**
+  devient une **table à part entière**, dont la clé primaire est la
+  concaténation des deux clés étrangères ;
+- la spécialisation totale et exclusive de `PARTICIPANT` (`EST_JOUEUR` /
+  `EST_ORGANISATEUR`, toutes deux `(0,1)` côté `PARTICIPANT` et `(1,1)` côté
+  sous-type) est traduite par la technique standard de **clé primaire
+  partagée** : `JOUEUR` et `ORGANISATEUR` ont pour identifiant le même
+  `id_participant`, qui est à la fois clé primaire et clé étrangère vers
+  `PARTICIPANT`.
+
+Notation : **soulignée** = clé primaire, `#` = clé étrangère.
+
+```
+PARTICIPANT(id_participant, pseudo, email, mdp_hash, date_inscription, pays)
+   Clé primaire : id_participant
+
+JOUEUR(id_participant#, id_equipe#, date_arrivee)
+   Clé primaire : id_participant (= clé étrangère vers PARTICIPANT)
+   Clé étrangère : id_equipe → EQUIPE (nullable : un joueur peut n'appartenir
+   à aucune équipe sur le moment)
+
+ORGANISATEUR(id_participant#)
+   Clé primaire : id_participant (= clé étrangère vers PARTICIPANT)
+
+EQUIPE(id_equipe, nom, id_capitaine#)
+   Clé primaire : id_equipe
+   Clé étrangère : id_capitaine → JOUEUR (non nul)
+
+EVENEMENT(id_evenement, nom, description, date_debut, date_fin, id_organisateur#)
+   Clé primaire : id_evenement
+   Clé étrangère : id_organisateur → ORGANISATEUR (non nul)
+
+EPREUVE(id_epreuve, titre, enonce, difficulte, points, flag_hash,
+        id_evenement#, id_organisateur#, id_domaine#)
+   Clé primaire : id_epreuve
+   Clés étrangères : id_evenement → EVENEMENT (non nul),
+                      id_organisateur → ORGANISATEUR (non nul),
+                      id_domaine → DOMAINE (non nul)
+
+DOMAINE(id_domaine, nom)
+   Clé primaire : id_domaine
+
+INDICE(id_indice, texte, cout, id_epreuve#)
+   Clé primaire : id_indice
+   Clé étrangère : id_epreuve → EPREUVE (non nul)
+
+INSCRIPTION(id_inscription, date_inscription, id_equipe#, id_evenement#)
+   Clé primaire : id_inscription
+   Clés étrangères : id_equipe → EQUIPE (non nul), id_evenement → EVENEMENT (non nul)
+   Contrainte additionnelle : unicité du couple (id_equipe, id_evenement)
+   (une équipe ne s'inscrit qu'une fois au même événement)
+
+DISQUALIFICATION(id_disqualification, date_disqualification, motif, id_inscription#)
+   Clé primaire : id_disqualification
+   Clé étrangère : id_inscription → INSCRIPTION (non nul, unique : une
+   inscription a au plus une disqualification)
+
+SOUMISSION(id_soumission, date_heure, flag_propose, resultat, id_joueur#, id_epreuve#)
+   Clé primaire : id_soumission
+   Clés étrangères : id_joueur → JOUEUR (non nul), id_epreuve → EPREUVE (non nul)
+
+DEBLOQUE(id_equipe#, id_indice#, date_deblocage)
+   Clé primaire : (id_equipe, id_indice)
+   Clés étrangères : id_equipe → EQUIPE, id_indice → INDICE
+```
+
+### 9.1 Justifications des choix de transformation
+
+- **`JOUEUR` / `ORGANISATEUR` à clé partagée plutôt qu'une colonne `role`** :
+  conformément au choix fait en partie 1 (§3.1), la spécialisation est
+  traduite par deux tables filles partageant la clé de `PARTICIPANT`, plutôt
+  que par un attribut `role` sur une table unique. Le caractère strictement
+  exclusif (pas de ligne dans les deux tables à la fois) reste vérifié par un
+  **trigger** (cf. `1_creation.sql`), le MLD ne pouvant pas exprimer une
+  contrainte d'exclusion inter-tables.
+- **`id_capitaine` sur `EQUIPE` plutôt que sur `JOUEUR`** : l'association
+  `CREE_EQUIPE` a sa cardinalité `(1,1)` côté `EQUIPE`, la clé étrangère est
+  donc placée dans `EQUIPE` (chaque équipe a *exactement un* créateur), alors
+  que `MEMBRE` (cardinalité `(0,1)` côté `JOUEUR`) place sa clé étrangère
+  dans `JOUEUR` (un joueur appartient à *au plus une* équipe courante).
+- **`DEBLOQUE` reste une table à part entière** : l'association liant
+  `EQUIPE` et `INDICE` est de cardinalité `(0,n)` des deux côtés ; la règle
+  de passage impose donc une table de jonction dédiée.
+- **Ajout d'une contrainte d'unicité `(id_equipe, id_evenement)` sur
+  `INSCRIPTION`** : règle de gestion implicite (« une équipe ne s'inscrit
+  qu'une fois par événement ») ajoutée comme contrainte d'intégrité au
+  niveau du MLD/SQL, une paire (équipe, événement) ne pouvant pas être une
+  cardinalité MCD.
+
+## 10. Partie 2 — Fichiers ajoutés
+
+| Fichier | Description |
+|---|---|
+| `1_creation.sql` | Script SQL (MySQL) de création des tables du MPD, avec contraintes d'intégrité et triggers |
+
+## 11. Deuxième rendu
+
+Ce rendu intègre le MLD (section 9 ci-dessus, dérivé du MCD de la partie 1
+par application des règles de passage MERISE) et le script SQL de création
+de la base (`1_creation.sql`), incluant les contraintes d'intégrité
+déclaratives (clés primaires/étrangères, `NOT NULL`, `UNIQUE`, `CHECK`) ainsi
+que les triggers couvrant les règles de gestion non exprimables
+structurellement (exclusivité des rôles, taille d'équipe, éligibilité d'une
+soumission), conformément aux règles de gestion identifiées en section 4.
